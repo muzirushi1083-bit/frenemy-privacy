@@ -7,17 +7,20 @@ https://muzirushi1083-bit.github.io/frenemy-privacy/
 https://muzirushi1083-bit.github.io/frenemy-privacy/support.html
 ```
 
-**この2つのURLは App Store Connect に登録済み。** ページのほうが後から追いついている状態なので、
-**提出前に必ずブラウザで開いて表示を確認すること。** Apple は提出時にこの URL へ実際にアクセスし、
-404 だと審査で落ちる。アプリ内の設定画面にも同じ URL のボタンがある
-（`ChatScreen.BuildSettingsCard` の `privacy`）。
+**2026-08-20 に公開済み。両URLとも 200 を確認した。**
+App Store Connect にも同じURLが登録してあり、アプリ内の設定画面のボタンも
+ここを向いている（`ChatScreen.BuildSettingsCard` の `privacy`）。
+Apple は提出時にこの URL へ実際にアクセスするので、**404 にしたら審査で落ちる。**
 
-## 公開の手順
+## 更新のしかた
 
-1. GitHub で **public** の新規リポジトリ `frenemy-privacy` を作る
-2. `index.html` / `support.html` / この `README.md` を置いて push
-3. Settings → Pages → Source を `main` / `(root)` にする
-4. **数分待ってから上の URL をブラウザで開き、実際に表示されることを確認する**
+原本（下記）を直してから、`frenemy-privacy` リポジトリに同じ3ファイルを push する。
+Pages のビルドは1〜2分かかる。**push 直後は 404 のままなので、待ってから確認すること。**
+
+リポジトリ作成と Pages の有効化は API でできる。手順は
+[`../../appstore-connect-api.md`](../../appstore-connect-api.md) ではなく GitHub API 側で、
+`git credential fill` が返すトークンをそのまま
+`POST /repos/{owner}/{repo}/pages`（`{"source":{"branch":"main","path":"/"}}`）に使える。
 
 > **既存の `neonspire-privacy` / `neoninverse-privacy` / `harayomi-privacy` に相乗りさせないこと。**
 > URL に別アプリの名前が入る。1本につき1リポジトリで揃えてある。
